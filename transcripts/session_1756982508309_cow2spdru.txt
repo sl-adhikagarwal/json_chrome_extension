@@ -1,0 +1,33 @@
+1. Action: initial_load
+
+2. Performance (navigation): DCL=850ms, Load=1075ms, FCP=0ms, LCP=0ms
+
+3. Clicked on div (Class: flt_fsw_inputBox searchCity inactiveWidget activeWidget)
+
+4. Clicked on p (Class: hsw_sectionTitle font12 latoBlack greyText)
+
+5. Clicked on p (Class: font12 greyText appendBottom3 lineHeight14)
+
+6. Clicked on p (Class: blackText font20 code lineHeight36)
+
+7. Clicked on input (ID: departure) (Class: fsw_inputField font20)
+
+8. Clicked on div (Class: dateInnerCell)
+
+9. Clicked on p (Class: latoBlack font12 greyText lineHeight16)
+
+10. Clicked on div (Class: dateInnerCell)
+
+11. Clicked on label
+
+12. Clicked on input (ID: return) (Class: fsw_inputField font20)
+
+13. Clicked on div (Class: dateInnerCell)
+
+14. Clicked on a (Class: primaryBtn font24 latoBold widgetSearchBtn )
+
+15. Action: beforeunload
+
+16. Action: form_change
+
+17. Action: form_change

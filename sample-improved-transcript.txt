@@ -1,0 +1,27 @@
+1. User loaded the page and it became ready for interaction
+
+2. Page loaded successfully - DOM became interactive in 245ms, fully loaded in 1203ms
+
+3. User clicked on the "Search" button
+
+4. User entered text in the "Enter your search query" field: "playwright automation"
+
+5. User clicked on the submit button (submit button)
+
+6. System successfully loaded search-results data from api.example.com
+
+7. User scrolled down significantly to position 450px from the top
+
+8. User clicked on the "View Details" link
+
+9. User navigated to the details page in the products section on example.com
+
+10. User entered text in the email field: "test@example.com"
+
+11. User clicked on the "Subscribe" button
+
+12. System performance: Large Task completed in 67ms
+
+13. User scrolled to the top of the page
+
+14. User navigated away from the page

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Extension Connection</title>
+</head>
+<body>
+    <h1>Test Extension Connection</h1>
+    <button id="testBtn">Test Server Connection</button>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('testBtn').addEventListener('click', async () => {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing connection...';
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/actions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        sessionId: 'test-session-' + Date.now(),
+                        url: window.location.href,
+                        transcript: 'Test connection from browser',
+                        actions: [{'number': 1, 'text': 'Test connection from browser'}],
+                        totalActions: 1,
+                        jsonData: {}
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `<p style="color: green;">✅ Success: ${JSON.stringify(data)}</p>`;
+                } else {
+                    resultDiv.innerHTML = `<p style="color: red;">❌ Error: ${response.status} - ${response.statusText}</p>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color: red;">❌ Failed to fetch: ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

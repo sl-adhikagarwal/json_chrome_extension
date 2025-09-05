@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gemini Integration Test - User Action Recorder</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #6c757d;
+            font-size: 16px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .feature-card h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f3f4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        .feature-list li:before {
+            content: "✨";
+            font-size: 16px;
+        }
+        .demo-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        .demo-section h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .demo-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .demo-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .demo-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        .popup-mockup {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .popup-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .popup-section {
+            margin: 15px 0;
+            padding: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+        }
+        .popup-section h4 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #495057;
+        }
+        .api-key-input {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .api-key-input input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .api-key-input button {
+            padding: 8px 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .conversion-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .conversion-controls button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .btn-convert {
+            background: #28a745;
+            color: white;
+        }
+        .btn-copy {
+            background: #6c757d;
+            color: white;
+        }
+        .code-output {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 10px;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+        .status {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        .warning { background: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 Gemini Integration Test</h1>
+            <p>Live AI conversion of user actions to Playwright code directly in the extension popup</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>🎯 Live Conversion</h3>
+                <ul class="feature-list">
+                    <li>Real-time AI conversion in popup</li>
+                    <li>No external dashboard needed</li>
+                    <li>Direct Gemini API integration</li>
+                    <li>Secure API key storage</li>
+                    <li>One-click code generation</li>
+                    <li>Copy to clipboard functionality</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔧 Technical Features</h3>
+                <ul class="feature-list">
+                    <li>Chrome storage for API key</li>
+                    <li>Modern Playwright syntax generation</li>
+                    <li>Robust error handling</li>
+                    <li>Loading states and feedback</li>
+                    <li>Professional UI design</li>
+                    <li>Responsive layout</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>📱 Enhanced Popup</h3>
+                <ul class="feature-list">
+                    <li>AI conversion section</li>
+                    <li>API key management</li>
+                    <li>Code output display</li>
+                    <li>Export functionality</li>
+                    <li>Live transcript updates</li>
+                    <li>Professional styling</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <h3>🚀 Workflow</h3>
+                <ul class="feature-list">
+                    <li>Enter Gemini API key</li>
+                    <li>Start recording actions</li>
+                    <li>Click "Convert to Playwright"</li>
+                    <li>Get generated test code</li>
+                    <li>Copy and use immediately</li>
+                    <li>Export data as needed</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="popup-mockup">
+            <div class="popup-header">
+                <h3>User Action Recorder</h3>
+                <p>Record and analyze user interactions</p>
+            </div>
+            
+            <div class="popup-section">
+                <h4>🤖 AI Conversion</h4>
+                <div class="api-key-input">
+                    <input type="password" placeholder="Enter Gemini API Key" />
+                    <button>Save</button>
+                </div>
+                <div class="conversion-controls">
+                    <button class="btn-convert">🔄 Convert to Playwright</button>
+                    <button class="btn-copy">📋 Copy Code</button>
+                </div>
+                <div class="code-output">
+// Generated Playwright test code will appear here
+// Example:
+// await page.goto('https://example.com');
+// await page.click('[data-testid="button"]');
+// await page.fill('#input', 'test value');
+// await expect(page.locator('.result')).toBeVisible();
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🧪 Test the Integration</h2>
+            <p>Click the buttons below to test the enhanced monitoring capabilities</p>
+            <div class="demo-buttons">
+                <button class="demo-btn" onclick="testClick()">Test Click Events</button>
+                <button class="demo-btn" onclick="testInput()">Test Input Events</button>
+                <button class="demo-btn" onclick="testNetwork()">Test Network Requests</button>
+                <button class="demo-btn" onclick="testDOM()">Test DOM Changes</button>
+                <button class="demo-btn" onclick="testPerformance()">Test Performance</button>
+            </div>
+        </div>
+
+        <div class="status success">
+            <strong>✅ Dashboard Removed:</strong> All functionality now integrated directly into the extension popup with live Gemini AI conversion
+        </div>
+
+        <div class="status info">
+            <strong>📋 How to Use:</strong> 
+            <ol style="text-align: left; margin: 10px 0;">
+                <li>Open the extension popup</li>
+                <li>Enter your Gemini API key and click Save</li>
+                <li>Start recording user actions</li>
+                <li>Click "Convert to Playwright" to generate test code</li>
+                <li>Copy the generated code to your clipboard</li>
+            </ol>
+        </div>
+
+        <div class="status warning">
+            <strong>🔑 API Key Required:</strong> You need a Gemini API key from Google AI Studio to use the conversion feature
+        </div>
+    </div>
+
+    <script>
+        function testClick() {
+            console.log('Test click event triggered');
+        }
+
+        function testInput() {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = 'Test input value';
+            input.style.margin = '10px';
+            input.style.padding = '8px';
+            input.style.border = '1px solid #ccc';
+            input.style.borderRadius = '4px';
+            document.body.appendChild(input);
+            input.focus();
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            setTimeout(() => input.remove(), 2000);
+        }
+
+        function testNetwork() {
+            fetch('https://jsonplaceholder.typicode.com/posts/1')
+                .then(response => response.json())
+                .then(data => console.log('Network test completed:', data))
+                .catch(error => console.log('Network test error:', error));
+        }
+
+        function testDOM() {
+            const div = document.createElement('div');
+            div.textContent = 'Test DOM element';
+            div.style.padding = '10px';
+            div.style.margin = '10px';
+            div.style.background = '#e3f2fd';
+            div.style.border = '1px solid #2196f3';
+            div.style.borderRadius = '4px';
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+
+        function testPerformance() {
+            const start = performance.now();
+            while (performance.now() - start < 100) {
+                // Busy wait for 100ms
+            }
+            console.log('Performance test completed');
+        }
+
+        // Add interactive elements for testing
+        const testButton = document.createElement('button');
+        testButton.textContent = 'Interactive Test Button';
+        testButton.style.margin = '10px';
+        testButton.style.padding = '10px 20px';
+        testButton.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        testButton.style.color = 'white';
+        testButton.style.border = 'none';
+        testButton.style.borderRadius = '6px';
+        testButton.style.cursor = 'pointer';
+        testButton.onclick = () => alert('Button clicked!');
+        document.body.appendChild(testButton);
+
+        const testInput = document.createElement('input');
+        testInput.type = 'text';
+        testInput.placeholder = 'Type something here...';
+        testInput.style.margin = '10px';
+        testInput.style.padding = '10px';
+        testInput.style.border = '2px solid #e9ecef';
+        testInput.style.borderRadius = '6px';
+        testInput.style.fontSize = '14px';
+        document.body.appendChild(testInput);
+    </script>
+</body>
+</html>

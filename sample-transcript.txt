@@ -1,0 +1,27 @@
+1. Clicked on button (ID: submit)
+
+2. Typed "hello world" in input field
+
+3. Clicked on div (Class: sc-1vhizuf-1 fxGebS)
+
+4. Clicked on div (Class: sc-euhx1t-14 hDPKki)
+
+5. Typed "1" in input
+
+6. Clicked on input (Class: sc-18zg99r-4 thOAQ)
+
+7. Clicked on ul (Class: sc-1atac75-1 kCeHsq)
+
+8. Clicked on div (Class: sc-zgl7vj-7 kdBUB)
+
+9. Clicked on canvas
+
+10. Clicked on div (Class: sc-fdng8-2 eMPenT)
+
+11. Long task detected: 58ms blocking main thread
+
+12. Network request: GET https://api.example.com/data (200)
+
+13. JavaScript error: Cannot read property 'value' of null at script.js:45
+
+14. Navigated to https://example.com/page2

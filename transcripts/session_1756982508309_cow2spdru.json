@@ -1,0 +1,76 @@
+{
+  "sessionId": "session_1756982508309_cow2spdru",
+  "url": "https://www.makemytrip.com/flight/search?itinerary=BOM-BKK-03/10/2025_BKK-BOM-04/10/2025&tripType=R&paxType=A-1_C-0_I-0&intl=true&cabinClass=E&lang=eng",
+  "totalActions": 17,
+  "actions": [
+    {
+      "number": 1,
+      "text": "Action: initial_load"
+    },
+    {
+      "number": 2,
+      "text": "Performance (navigation): DCL=850ms, Load=1075ms, FCP=0ms, LCP=0ms"
+    },
+    {
+      "number": 3,
+      "text": "Clicked on div (Class: flt_fsw_inputBox searchCity inactiveWidget activeWidget)"
+    },
+    {
+      "number": 4,
+      "text": "Clicked on p (Class: hsw_sectionTitle font12 latoBlack greyText)"
+    },
+    {
+      "number": 5,
+      "text": "Clicked on p (Class: font12 greyText appendBottom3 lineHeight14)"
+    },
+    {
+      "number": 6,
+      "text": "Clicked on p (Class: blackText font20 code lineHeight36)"
+    },
+    {
+      "number": 7,
+      "text": "Clicked on input (ID: departure) (Class: fsw_inputField font20)"
+    },
+    {
+      "number": 8,
+      "text": "Clicked on div (Class: dateInnerCell)"
+    },
+    {
+      "number": 9,
+      "text": "Clicked on p (Class: latoBlack font12 greyText lineHeight16)"
+    },
+    {
+      "number": 10,
+      "text": "Clicked on div (Class: dateInnerCell)"
+    },
+    {
+      "number": 11,
+      "text": "Clicked on label"
+    },
+    {
+      "number": 12,
+      "text": "Clicked on input (ID: return) (Class: fsw_inputField font20)"
+    },
+    {
+      "number": 13,
+      "text": "Clicked on div (Class: dateInnerCell)"
+    },
+    {
+      "number": 14,
+      "text": "Clicked on a (Class: primaryBtn font24 latoBold widgetSearchBtn )"
+    },
+    {
+      "number": 15,
+      "text": "Action: beforeunload"
+    },
+    {
+      "number": 16,
+      "text": "Action: form_change"
+    },
+    {
+      "number": 17,
+      "text": "Action: form_change"
+    }
+  ],
+  "savedAt": "2025-09-04T10:41:48.325Z"
+}

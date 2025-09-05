@@ -1,0 +1,40 @@
+{
+  "sessionId": "session_1756986361889_0gn0a3pu2",
+  "url": "https://www.makemytrip.com/flight/search?itinerary=BOM-DEL-04/10/2025_DEL-BOM-04/10/2025&tripType=R&paxType=A-1_C-0_I-0&intl=false&cabinClass=E&lang=eng",
+  "totalActions": 8,
+  "actions": [
+    {
+      "number": 1,
+      "text": "User performed action: initial_load"
+    },
+    {
+      "number": 2,
+      "text": "Scrolled down to position 805px from top"
+    },
+    {
+      "number": 3,
+      "text": "Scrolled to position (0, 100)"
+    },
+    {
+      "number": 4,
+      "text": "Clicked on input with ID \"listingFilterCheckbox\""
+    },
+    {
+      "number": 5,
+      "text": "Entered text in field with ID \"listingFilterCheckbox\": \"true\""
+    },
+    {
+      "number": 6,
+      "text": "User performed action: form_change"
+    },
+    {
+      "number": 7,
+      "text": "Performance issue: Main thread blocked for 53ms"
+    },
+    {
+      "number": 8,
+      "text": "Scrolled to top of page"
+    }
+  ],
+  "savedAt": "2025-09-04T11:46:01.900Z"
+}

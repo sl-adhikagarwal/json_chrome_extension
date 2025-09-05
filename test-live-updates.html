@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Live Updates</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Live Updates Test</h1>
+        
+        <div class="test-section">
+            <h3>Test 1: Extension Connection</h3>
+            <p>This tests if the extension can connect to the backend server.</p>
+            <button onclick="testConnection()">Test Connection</button>
+            <div id="connectionResult" class="status" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test 2: Live Transcript Updates</h3>
+            <p>This simulates how the extension will receive live updates from background.js</p>
+            <button onclick="startSimulation()">Start Live Simulation</button>
+            <button onclick="stopSimulation()">Stop Simulation</button>
+            <div id="simulationStatus" class="status info" style="display: none;">Simulation stopped</div>
+        </div>
+
+        <div class="test-section">
+            <h3>Test 3: Manual Action Test</h3>
+            <p>Test individual actions that would be sent from background.js</p>
+            <button onclick="simulateAction('click', 'User clicked on the search button')">Simulate Click</button>
+            <button onclick="simulateAction('input', 'User entered text in the email field: test@example.com')">Simulate Input</button>
+            <button onclick="simulateAction('navigation', 'User navigated to the products page')">Simulate Navigation</button>
+        </div>
+
+        <div class="test-section">
+            <h3>Live Transcript Display</h3>
+            <div id="transcriptDisplay" style="
+                max-height: 300px; 
+                overflow-y: auto; 
+                border: 1px solid #ddd; 
+                padding: 10px; 
+                background: #f8f9fa;
+                border-radius: 5px;
+            ">
+                <div style="text-align: center; color: #666; padding: 20px;">
+                    📝 No actions recorded yet. Start simulation to see live updates.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let simulationInterval;
+        let actionCounter = 0;
+
+        // Test connection to backend
+        async function testConnection() {
+            const resultDiv = document.getElementById('connectionResult');
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'Testing connection...';
+            resultDiv.className = 'status info';
+
+            try {
+                const response = await fetch('http://localhost:3000/health');
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.textContent = `✅ Connection successful! Server status: ${data.status}`;
+                    resultDiv.className = 'status success';
+                } else {
+                    resultDiv.textContent = `❌ Connection failed: ${response.status}`;
+                    resultDiv.className = 'status';
+                }
+            } catch (error) {
+                resultDiv.textContent = `❌ Connection failed: ${error.message}`;
+                resultDiv.className = 'status';
+            }
+        }
+
+        // Simulate live action updates
+        function simulateAction(type, text) {
+            const actionData = {
+                timestamp: Date.now(),
+                text: text
+            };
+            
+            appendActionToDisplay(actionData);
+        }
+
+        // Start live simulation
+        function startSimulation() {
+            const statusDiv = document.getElementById('simulationStatus');
+            statusDiv.style.display = 'block';
+            statusDiv.textContent = '🟢 Simulation running...';
+            statusDiv.className = 'status success';
+
+            const actions = [
+                'User loaded the page and it became ready for interaction',
+                'User clicked on the search input field',
+                'User entered text in the search field: "playwright automation"',
+                'User clicked on the search button',
+                'System successfully loaded search results from api.example.com',
+                'User scrolled down significantly to position 250px from the top',
+                'User clicked on the "View Details" link',
+                'User navigated to the product details page',
+                'User clicked on the "Add to Cart" button',
+                'User navigated to the shopping cart page'
+            ];
+
+            let index = 0;
+            simulationInterval = setInterval(() => {
+                if (index < actions.length) {
+                    const actionData = {
+                        timestamp: Date.now(),
+                        text: actions[index]
+                    };
+                    appendActionToDisplay(actionData);
+                    index++;
+                } else {
+                    stopSimulation();
+                }
+            }, 2000); // New action every 2 seconds
+        }
+
+        // Stop live simulation
+        function stopSimulation() {
+            if (simulationInterval) {
+                clearInterval(simulationInterval);
+                simulationInterval = null;
+            }
+            
+            const statusDiv = document.getElementById('simulationStatus');
+            statusDiv.textContent = '🔴 Simulation stopped';
+            statusDiv.className = 'status info';
+        }
+
+        // Append action to display (simulates popup.js behavior)
+        function appendActionToDisplay(actionData) {
+            const display = document.getElementById('transcriptDisplay');
+            
+            // Clear empty state if this is the first action
+            if (actionCounter === 0) {
+                display.innerHTML = '';
+            }
+
+            // Create new action element
+            const actionElement = document.createElement('div');
+            actionElement.className = 'transcript-item new-item';
+            actionElement.style.cssText = `
+                margin-bottom: 8px;
+                padding: 8px;
+                background: #e3f2fd;
+                border-radius: 4px;
+                border-left: 3px solid #2196f3;
+                animation: slideInFromRight 0.5s ease-out;
+                box-shadow: 0 2px 4px rgba(33, 150, 243, 0.2);
+            `;
+
+            const timestamp = new Date(actionData.timestamp).toLocaleTimeString('en-US', {
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                fractionalSecondDigits: 3
+            });
+
+            actionElement.innerHTML = `
+                <div style="font-size: 11px; color: #6c757d; margin-bottom: 4px; font-weight: 500;">
+                    ${timestamp} • LIVE
+                </div>
+                <div style="color: #333; font-weight: 400;">
+                    ${actionData.text}
+                </div>
+            `;
+
+            display.appendChild(actionElement);
+
+            // Smooth scroll to bottom
+            display.scrollTo({
+                top: display.scrollHeight,
+                behavior: 'smooth'
+            });
+
+            // Remove the 'new-item' class after animation
+            setTimeout(() => {
+                actionElement.classList.remove('new-item');
+                actionElement.style.background = '#f8f9fa';
+                actionElement.style.borderLeftColor = '#007bff';
+                actionElement.style.boxShadow = 'none';
+                actionElement.querySelector('div').innerHTML = timestamp; // Remove LIVE indicator
+            }, 500);
+
+            actionCounter++;
+        }
+
+        // Add CSS for animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInFromRight {
+                from {
+                    opacity: 0;
+                    transform: translateX(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

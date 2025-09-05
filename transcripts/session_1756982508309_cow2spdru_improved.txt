@@ -1,0 +1,33 @@
+1. User loaded the page and it became ready for interaction
+
+2. Page loaded successfully - DOM became interactive in 850ms, fully loaded in 1075ms
+
+3. User clicked on the search city input box
+
+4. User clicked on the section title element
+
+5. User clicked on the text element
+
+6. User clicked on the departure city code element
+
+7. User clicked on the departure input field (input field)
+
+8. User clicked on the date cell element
+
+9. User clicked on the date label element
+
+10. User clicked on the date cell element
+
+11. User clicked on the label element
+
+12. User clicked on the return input field (input field)
+
+13. User clicked on the date cell element
+
+14. User clicked on the search button (button)
+
+15. User navigated away from the page
+
+16. User modified the form
+
+17. User modified the form

@@ -1,0 +1,12 @@
+{
+  "sessionId": "test-session-123",
+  "url": "https://example.com",
+  "totalActions": 1,
+  "actions": [
+    {
+      "number": 1,
+      "text": "User clicked on the button"
+    }
+  ],
+  "savedAt": "2025-09-04T11:27:48.156Z"
+}

@@ -1,0 +1,225 @@
+1. User performed action: initial_load
+
+2. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+3. User performed action: style_change
+
+4. User performed action: style_change
+
+5. User performed action: style_change
+
+6. User performed action: style_change
+
+7. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+8. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+9. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+10. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+11. User performed action: style_change
+
+12. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+13. User performed action: style_change
+
+14. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+15. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+16. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+17. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+18. User performed action: style_change
+
+19. User performed action: style_change
+
+20. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+21. User performed action: style_change
+
+22. User performed action: style_change
+
+23. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+24. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+25. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+26. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+27. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+28. User performed action: style_change
+
+29. User performed action: style_change
+
+30. User performed action: style_change
+
+31. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+32. User performed action: style_change
+
+33. User performed action: style_change
+
+34. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+35. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+36. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+37. User performed action: style_change
+
+38. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+39. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+40. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+41. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+42. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+43. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+44. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+45. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+46. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+47. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+48. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+49. User performed action: style_change
+
+50. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+51. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+52. User performed action: style_change
+
+53. User performed action: style_change
+
+54. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+55. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+56. Clicked on "DEL, Indira Gandhi International Airport India" span
+
+57. Clicked on input with ID "toCity"
+
+58. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+59. User performed action: web_vital
+
+60. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+61. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+62. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+63. User performed action: style_change
+
+64. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+65. User performed action: style_change
+
+66. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+67. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+68. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+69. Clicked on div with class "makeFlex"
+
+70. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+71. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+72. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+73. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+74. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+75. User performed action: style_change
+
+76. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+77. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+78. User performed action: style_change
+
+79. User performed action: style_change
+
+80. User performed action: style_change
+
+81. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+82. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+83. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+84. Clicked on "15" div
+
+85. User performed action: web_vital
+
+86. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+87. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+88. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+89. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+90. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+91. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+92. Clicked on "17" p
+
+93. User performed action: web_vital
+
+94. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+95. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+96. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+97. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+98. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+99. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+100. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+101. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+102. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+103. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+104. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+105. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+106. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+107. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+108. Clicked on "Search" a
+
+109. User performed action: beforeunload
+
+110. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+111. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+112. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227
+
+113. Error occurred: Uncaught TypeError: Cannot read properties of undefined (reading 'toLowerCase') in chrome-extension://llhencbkmpmddfgjjofdheagbfgbdfio/content.js at line 227

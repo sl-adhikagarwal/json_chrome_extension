@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playwright Code Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .sessions-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .session-item {
+            padding: 12px;
+            border: 1px solid #e1e5e9;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .session-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .session-item.selected {
+            background-color: #e3f2fd;
+            border-color: #667eea;
+        }
+
+        .session-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .session-id {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .session-meta {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .code-output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            max-height: 500px;
+            overflow-y: auto;
+            border: 2px solid #e1e5e9;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #c62828;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #2e7d32;
+            margin-bottom: 20px;
+        }
+
+        .copy-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .copy-btn:hover {
+            background: #45a049;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 Playwright Code Generator</h1>
+            <p>Convert user action transcripts to Playwright test scripts using AI</p>
+        </div>
+
+        <div class="content">
+            <div class="grid">
+                <div class="section">
+                    <h2>📋 Select Session</h2>
+                    <div class="form-group">
+                        <label>Available Sessions:</label>
+                        <div class="sessions-list" id="sessionsList">
+                            <div class="loading">Loading sessions...</div>
+                        </div>
+                    </div>
+                    <button class="btn" id="loadSessionsBtn">🔄 Refresh Sessions</button>
+                </div>
+
+                <div class="section">
+                    <h2>⚙️ Configuration</h2>
+                    <div class="form-group">
+                        <label for="apiKey">Gemini API Key:</label>
+                        <input type="password" id="apiKey" placeholder="Enter your Gemini API key">
+                    </div>
+                    <div class="form-group">
+                        <label for="serverUrl">Server URL:</label>
+                        <input type="text" id="serverUrl" value="http://localhost:3001" placeholder="Server URL">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🚀 Generate Playwright Code</h2>
+                <button class="btn" id="generateBtn" disabled>Generate Playwright Code</button>
+                <div id="status"></div>
+            </div>
+
+            <div class="section">
+                <h2>📝 Generated Playwright Code</h2>
+                <div id="codeOutput" class="code-output" style="display: none;">
+                    <div class="loading">Click "Generate Playwright Code" to start...</div>
+                </div>
+                <button class="copy-btn" id="copyBtn" style="display: none;">📋 Copy Code</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class PlaywrightGenerator {
+            constructor() {
+                this.selectedSessionId = null;
+                this.initializeElements();
+                this.bindEvents();
+                this.loadSessions();
+            }
+
+            initializeElements() {
+                this.elements = {
+                    sessionsList: document.getElementById('sessionsList'),
+                    loadSessionsBtn: document.getElementById('loadSessionsBtn'),
+                    generateBtn: document.getElementById('generateBtn'),
+                    copyBtn: document.getElementById('copyBtn'),
+                    codeOutput: document.getElementById('codeOutput'),
+                    status: document.getElementById('status'),
+                    apiKey: document.getElementById('apiKey'),
+                    serverUrl: document.getElementById('serverUrl')
+                };
+            }
+
+            bindEvents() {
+                this.elements.loadSessionsBtn.addEventListener('click', () => this.loadSessions());
+                this.elements.generateBtn.addEventListener('click', () => this.generatePlaywrightCode());
+                this.elements.copyBtn.addEventListener('click', () => this.copyCode());
+            }
+
+            async loadSessions() {
+                try {
+                    this.showStatus('Loading sessions...', 'loading');
+                    const response = await fetch(`${this.elements.serverUrl.value}/api/sessions`);
+                    const data = await response.json();
+
+                    if (data.success) {
+                        this.displaySessions(data.data);
+                        this.showStatus(`Loaded ${data.data.length} sessions`, 'success');
+                    } else {
+                        throw new Error(data.error || 'Failed to load sessions');
+                    }
+                } catch (error) {
+                    console.error('Error loading sessions:', error);
+                    this.showStatus(`Error: ${error.message}`, 'error');
+                    this.elements.sessionsList.innerHTML = '<div class="error">Failed to load sessions. Make sure the server is running.</div>';
+                }
+            }
+
+            displaySessions(sessions) {
+                if (sessions.length === 0) {
+                    this.elements.sessionsList.innerHTML = '<div class="loading">No sessions found. Record some actions first!</div>';
+                    return;
+                }
+
+                this.elements.sessionsList.innerHTML = sessions.map(session => `
+                    <div class="session-item" data-session-id="${session.sessionId}">
+                        <div class="session-info">
+                            <div class="session-id">${session.sessionId}</div>
+                            <div class="session-meta">${session.totalActions} actions</div>
+                        </div>
+                        <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                            ${session.url}
+                        </div>
+                        <div style="font-size: 11px; color: #999; margin-top: 2px;">
+                            ${new Date(session.createdAt).toLocaleString()}
+                        </div>
+                    </div>
+                `).join('');
+
+                // Add click handlers
+                this.elements.sessionsList.querySelectorAll('.session-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        // Remove previous selection
+                        this.elements.sessionsList.querySelectorAll('.session-item').forEach(i => i.classList.remove('selected'));
+                        
+                        // Add selection to clicked item
+                        item.classList.add('selected');
+                        
+                        // Store selected session ID
+                        this.selectedSessionId = item.dataset.sessionId;
+                        
+                        // Enable generate button
+                        this.elements.generateBtn.disabled = false;
+                    });
+                });
+            }
+
+            async generatePlaywrightCode() {
+                if (!this.selectedSessionId) {
+                    this.showStatus('Please select a session first', 'error');
+                    return;
+                }
+
+                const apiKey = this.elements.apiKey.value.trim();
+                if (!apiKey) {
+                    this.showStatus('Please enter your Gemini API key', 'error');
+                    return;
+                }
+
+                try {
+                    this.showStatus('Generating Playwright code...', 'loading');
+                    this.elements.generateBtn.disabled = true;
+
+                    const response = await fetch(`${this.elements.serverUrl.value}/api/convert/${this.selectedSessionId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            apiKey: apiKey
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        this.displayPlaywrightCode(data.playwrightCode);
+                        this.showStatus(`Generated Playwright code for session: ${data.sessionId}`, 'success');
+                    } else {
+                        throw new Error(data.error || 'Failed to generate code');
+                    }
+                } catch (error) {
+                    console.error('Error generating Playwright code:', error);
+                    this.showStatus(`Error: ${error.message}`, 'error');
+                } finally {
+                    this.elements.generateBtn.disabled = false;
+                }
+            }
+
+            displayPlaywrightCode(code) {
+                this.elements.codeOutput.style.display = 'block';
+                this.elements.codeOutput.textContent = code;
+                this.elements.copyBtn.style.display = 'inline-block';
+            }
+
+            copyCode() {
+                const code = this.elements.codeOutput.textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    this.showStatus('Code copied to clipboard!', 'success');
+                }).catch(err => {
+                    console.error('Failed to copy code:', err);
+                    this.showStatus('Failed to copy code', 'error');
+                });
+            }
+
+            showStatus(message, type) {
+                this.elements.status.innerHTML = `<div class="${type}">${message}</div>`;
+                setTimeout(() => {
+                    this.elements.status.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            new PlaywrightGenerator();
+        });
+    </script>
+</body>
+</html>

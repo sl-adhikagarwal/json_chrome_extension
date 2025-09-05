@@ -1,0 +1,15 @@
+1. User performed action: initial_load
+
+2. Scrolled down to position 805px from top
+
+3. Scrolled to position (0, 100)
+
+4. Clicked on input with ID "listingFilterCheckbox"
+
+5. Entered text in field with ID "listingFilterCheckbox": "true"
+
+6. User performed action: form_change
+
+7. Performance issue: Main thread blocked for 53ms
+
+8. Scrolled to top of page
